@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>植物性格测试</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5;text-align:center;}
+.header img{width:100%;}
+.container{padding:20px;}
+.question{background:#fff;margin:20px auto;padding:20px;border-radius:10px;max-width:800px;}
+button{display:block;margin:10px auto;padding:10px;width:80%;max-width:400px;}
+.result img{width:600px;height:400px;object-fit:cover;}
+</style>
+</head>
+<body>
+
+<div class="header">
+<img src="header.jpg">
+</div>
+
+<div class="container" id="quiz">
+
+<div class="question" data-q="1">
+<h3>1. 当你遇到挑战或困境时，你通常会？</h3>
+<button onclick="pick('A')">A. 按计划稳步推进，确保每一步都可控</button>
+<button onclick="pick('B')">B. 尝试不同方法，找到最有效的解决方式</button>
+<button onclick="pick('C')">C. 尝试新事物，换个心境去面对</button>
+<button onclick="pick('D')">D. 接受变化，积极面对，让事情自然发展</button>
+<button onclick="pick('E')">E. 仔细观察情况，稳中求解</button>
+<button onclick="pick('F')">F. 不确定自己会做什么，喜欢保持开放和随性</button>
+</div>
+
+<div class="question" data-q="2" style="display:none">
+<h3>2. 你最喜欢的工作或生活方式是？</h3>
+<button onclick="pick('A')">A. 有条理、有秩序、按计划推进</button>
+<button onclick="pick('B')">B. 独立自主、灵活应变、喜欢解决问题</button>
+<button onclick="pick('C')">C. 不断尝试新方法或新体验</button>
+<button onclick="pick('D')">D. 稳扎稳打，耐心积累、长线思考</button>
+<button onclick="pick('E')">E. 关注当下，注重细节和体验</button>
+<button onclick="pick('F')">F. 随心而动、顺其自然</button>
+</div>
+
+<div class="question" data-q="3" style="display:none">
+<h3>3. 你的行动动机主要来源于？</h3>
+<button onclick="pick('A')">A. 按计划完成目标后的安全感</button>
+<button onclick="pick('B')">B. 克服困难后获得的成就感</button>
+<button onclick="pick('C')">C. 探索和创新带来的新鲜感</button>
+<button onclick="pick('D')">D. 长期积累和稳定成长带来的信任感</button>
+<button onclick="pick('E')">E. 通过观察与体验获得理解和满足感</button>
+<button onclick="pick('F')">F. 自由选择和自我表达的快乐</button>
+</div>
+
+<div class="question" data-q="4" style="display:none">
+<h3>4. 面对未知或变化，你通常会？</h3>
+<button onclick="pick('A')">A. 慢慢调整，保持节奏</button>
+<button onclick="pick('B')">B. 灵活应对，寻找最适合自己的方式</button>
+<button onclick="pick('C')">C. 主动探索变化带来的机会</button>
+<button onclick="pick('D')">D. 接纳变化，顺势而为</button>
+<button onclick="pick('E')">E. 平和适应变化，愿意面对新的体验</button>
+<button onclick="pick('F')">F. 随遇而安，顺其自然</button>
+</div>
+
+<div class="question" data-q="5" style="display:none">
+<h3>如果你要尝试一个全新的技能或项目，你会？</h3>
+<button onclick="pick('A')">A. 制定计划，一步步执行</button>
+<button onclick="pick('B')">B. 直接动手尝试，边做边调整</button>
+<button onclick="pick('C')">C. 喜欢探索各种可能性</button>
+<button onclick="pick('D')">D. 慢慢积累经验，多试几次，稳步推进</button>
+<button onclick="pick('E')">E. 观察环境、稳健尝试，同时注重细节与和谐</button>
+<button onclick="pick('F')">F. 随心尝试，不在意成败</button>
+</div>
+
+<div class="question" data-q="6" style="display:none">
+<h3>如果一定要选一个词形容自己？</h3>
+<button onclick="pick('A')">A. 理智</button>
+<button onclick="pick('B')">B. 坚韧</button>
+<button onclick="pick('C')">C. 灵动</button>
+<button onclick="pick('D')">D. 稳健</button>
+<button onclick="pick('E')">E. 细致</button>
+<button onclick="pick('F')">F. 随性</button>
+</div>
+
+</div>
+
+<div id="result" class="result" style="display:none">
+<img id="resultImg" src="A.jpg">
+</div>
+
+<script>
+let step=1;
+let answers=[];
+
+function pick(v){
+answers.push(v);
+document.querySelector(`[data-q='${step}']`).style.display='none';
+step++;
+let next=document.querySelector(`[data-q='${step}']`);
+if(next){next.style.display='block'}else{show()}
+}
+
+function show(){
+let count={};
+answers.forEach((a,i)=>{
+if(!count[a]) count[a]={n:0,first:i};
+count[a].n++;
+});
+
+let arr=Object.keys(count).map(k=>({k,...count[k]}));
+arr.sort((a,b)=>{
+if(b.n!==a.n) return b.n-a.n;
+return a.first-b.first;
+});
+
+let result=arr[0].k;
+
+// 特殊规则：前五题全不同 → F
+let firstFive=new Set(answers.slice(0,5));
+if(firstFive.size===5) result='F';
+
+// 根据结果切换图片（只显示图片，无文案）
+let imgMap={
+  'A':'A.jpg',
+  'B':'B.jpg',
+  'C':'C.jpg',
+  'D':'D.jpg',
+  'E':'E.jpg',
+  'F':'F.jpg'
+};
+
+document.getElementById('quiz').style.display='none';
+document.getElementById('result').style.display='block';
+
+document.getElementById('resultImg').src=imgMap[result];
+}
+</script>
+
+</body>
+</html>
